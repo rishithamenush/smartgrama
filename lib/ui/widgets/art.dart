@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../../theme.dart';
 import '../../l10n/l10n.dart';
 
+export 'logo.dart';
+
 /// Decorative Sri Lankan village scene (sun, hills, paddy terraces, coconut
 /// palms and a house) painted in brand tones over the brown header.
 /// Pure vector — no image assets, scales to any width.
@@ -141,31 +143,6 @@ class BrandHeader extends StatelessWidget {
             child: child ?? const SizedBox.expand(),
           ),
         ),
-      );
-}
-
-/// Round app mark: gold disc with a village-house glyph.
-class AppLogo extends StatelessWidget {
-  const AppLogo({super.key, this.size = 48});
-  final double size;
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFE8C27A), Brand.gold],
-          ),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.7), width: size * 0.04),
-          boxShadow: [
-            BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: size * 0.2, offset: Offset(0, size * 0.06)),
-          ],
-        ),
-        child: Icon(Icons.holiday_village_rounded, color: Brand.brownDark, size: size * 0.56),
       );
 }
 

@@ -33,8 +33,7 @@ class LanguageScreen extends StatelessWidget {
                     children: [
                       const AppLogo(size: 76),
                       const SizedBox(height: 12),
-                      const Text('SmartGrama',
-                          style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
+                      const BrandWordmark(fontSize: 28),
                       Text(context.l10n.appTagline,
                           textAlign: TextAlign.center,
                           style: const TextStyle(color: Brand.goldLight, fontSize: 13)),

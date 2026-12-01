@@ -86,8 +86,7 @@ class _Body extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('SmartGrama',
-                                style: TextStyle(color: Brand.gold, fontWeight: FontWeight.w800, fontSize: 17)),
+                            const BrandWordmark(fontSize: 18),
                             Text(t.appTagline,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,

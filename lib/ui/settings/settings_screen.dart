@@ -306,10 +306,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 20),
               const Center(child: AppLogo(size: 54)),
               const SizedBox(height: 8),
-              const Center(
-                child: Text('SmartGrama 1.0',
-                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: Brand.brownDark)),
-              ),
+              const Center(child: BrandWordmark(fontSize: 18, onDark: false, suffix: '1.0')),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 4),
                 child: Text(

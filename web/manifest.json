@@ -1,11 +1,11 @@
 {
-    "name": "smartgrama",
-    "short_name": "smartgrama",
+    "name": "SmartGrama",
+    "short_name": "SmartGrama",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#3F2F19",
+    "theme_color": "#3F2F19",
+    "description": "SmartGrama — ග්‍රාම නිලධාරී වසම් තොරතුරු එක්රැස් කිරීමේ යෙදුම",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

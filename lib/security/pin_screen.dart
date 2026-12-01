@@ -133,8 +133,7 @@ class _PinScreenState extends State<PinScreen> {
                         children: [
                           const AppLogo(size: 76),
                           const SizedBox(height: 12),
-                          const Text('SmartGrama',
-                              style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
+                          const BrandWordmark(fontSize: 28),
                           Text(t.appTagline, style: const TextStyle(color: Brand.goldLight, fontSize: 13)),
                         ],
                       ),
