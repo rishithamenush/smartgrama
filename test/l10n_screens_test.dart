@@ -1,10 +1,12 @@
 // Renders the main screens with demo data in Sinhala, English and Tamil on
 // a phone-sized screen (normal and "very large" text) and fails on any
 // layout overflow or exception. Tamil words are long, so this guards the
-// layout of every translated screen.
+// layout of every translated screen. The app's real fonts are loaded so
+// text is measured with true Sinhala/Tamil/Inter glyph widths.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smartgrama/app_state.dart';
@@ -27,6 +29,15 @@ import 'package:smartgrama/ui/setup/language_screen.dart';
 import 'package:smartgrama/ui/setup/setup_screen.dart';
 import 'package:smartgrama/ui/setup/structure_screen.dart';
 
+Future<void> _loadFont(String family, String file) async {
+  final loader = FontLoader(family);
+  for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold']) {
+    final bytes = File('assets/fonts/$file-$w.ttf').readAsBytesSync();
+    loader.addFont(Future.value(ByteData.view(bytes.buffer)));
+  }
+  await loader.load();
+}
+
 void main() {
   late Directory dir;
   late AppDb db;
@@ -35,6 +46,9 @@ void main() {
   late Family family;
 
   setUpAll(() async {
+    await _loadFont(AppFonts.latin, 'Inter');
+    await _loadFont(AppFonts.sinhala, 'NotoSansSinhala');
+    await _loadFont(AppFonts.tamil, 'NotoSansTamil');
     FlutterSecureStorage.setMockInitialValues({});
     dir = Directory.systemTemp.createTempSync('sgl10n');
     db = AppDb.open(File('${dir.path}/a.sqlite'), 'cafe1234');
@@ -89,7 +103,7 @@ void main() {
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale * fontBoostFor(lang))),
+              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
               child: child!,
             ),
             home: e.value(),

@@ -41,19 +41,69 @@ class Brand {
   );
 }
 
-/// Abhaya Libre (bundled) covers Sinhala and Latin but has no Tamil glyphs.
-/// Tamil therefore uses the platform's Tamil UI font (Noto Sans Tamil on
-/// Android, Tamil Sangam MN on iOS) for the whole screen, so a Tamil page
-/// is never a mix of two typefaces.
-String? fontFamilyFor(AppLang lang) => lang == AppLang.ta ? null : 'AbhayaLibre';
+/// The app's three bundled typefaces, one per script, chosen to sit together:
+///
+/// * **Inter** — English text and every number. Its figures are clear at
+///   small sizes and have a true tabular (equal-width) form for columns.
+/// * **Noto Sans Sinhala** — Sinhala. A plain, open UI face that stays
+///   readable on cheap phone screens (conjuncts like ශ්‍රී, ක්‍ෂ render
+///   correctly).
+/// * **Noto Sans Tamil** — Tamil, in the same Noto family as the Sinhala.
+///
+/// Inter is always the first family and the two Noto fonts follow as
+/// fallbacks. Inter has no Sinhala or Tamil glyphs (nor the ZWJ used in
+/// Sinhala conjuncts), so each script falls through to its own font, while
+/// Latin letters and digits always come from Inter. A Tamil name typed on a
+/// Sinhala screen (or the reverse) therefore renders correctly too, and
+/// numbers look the same in every language.
+class AppFonts {
+  static const latin = 'Inter';
+  static const sinhala = 'NotoSansSinhala';
+  static const tamil = 'NotoSansTamil';
 
-/// Abhaya Libre's glyphs sit a little small next to Material's metrics, so
-/// its text is scaled by this on top of the user's text-size setting. The
-/// system Tamil font is already full size (and Tamil words are long).
-double fontBoostFor(AppLang lang) => lang == AppLang.ta ? 1.0 : 1.1;
+  static const family = latin;
+  static const fallback = [sinhala, tamil];
+
+  /// Equal-width digits, so counts, areas and IDs line up and don't jitter
+  /// when they change.
+  static const tabular = [FontFeature.tabularFigures()];
+
+  /// Style for any text that is mainly a number (stat values, percentages,
+  /// counts, PIN digits, numeric inputs). Large sizes get Inter's slightly
+  /// tighter display spacing.
+  static TextStyle numbers({double? fontSize, FontWeight? fontWeight, Color? color, double? height}) =>
+      TextStyle(
+        fontFamily: latin,
+        fontFamilyFallback: fallback,
+        fontFeatures: tabular,
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+        color: color,
+        height: height,
+        letterSpacing: fontSize != null && fontSize >= 20 ? -0.4 : null,
+      );
+
+  /// The family for text shown in [lang] regardless of the current UI
+  /// language (e.g. each language's own name in the language picker).
+  static String familyFor(AppLang lang) => switch (lang) {
+        AppLang.si => sinhala,
+        AppLang.ta => tamil,
+        AppLang.en => latin,
+      };
+}
 
 ThemeData buildTheme(AppLang lang) {
-  final fontFamily = fontFamilyFor(lang);
+  const fontFamily = AppFonts.family;
+  // Sinhala and Tamil stack vowel signs above and below the letter, so their
+  // running text gets a little more line height than Latin to avoid
+  // cramped or clipped lines. (Merged into Material's defaults by ThemeData.)
+  final textTheme = lang == AppLang.en
+      ? null
+      : const TextTheme(
+          bodyLarge: TextStyle(height: 1.45),
+          bodyMedium: TextStyle(height: 1.45),
+          bodySmall: TextStyle(height: 1.4),
+        );
   const scheme = ColorScheme(
     brightness: Brightness.light,
     primary: Brand.brown,
@@ -91,6 +141,8 @@ ThemeData buildTheme(AppLang lang) {
     colorScheme: scheme,
     useMaterial3: true,
     fontFamily: fontFamily,
+    fontFamilyFallback: AppFonts.fallback,
+    textTheme: textTheme,
     scaffoldBackgroundColor: Brand.cream,
     dividerTheme: const DividerThemeData(color: Brand.line, space: 1),
     appBarTheme: AppBarTheme(
@@ -98,7 +150,12 @@ ThemeData buildTheme(AppLang lang) {
       foregroundColor: Colors.white,
       centerTitle: true,
       elevation: 0,
-      titleTextStyle: TextStyle(fontFamily: fontFamily, fontSize: 21, fontWeight: FontWeight.w700, color: Colors.white),
+      titleTextStyle: const TextStyle(
+          fontFamily: fontFamily,
+          fontFamilyFallback: AppFonts.fallback,
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: Colors.white),
     ),
     cardTheme: CardThemeData(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

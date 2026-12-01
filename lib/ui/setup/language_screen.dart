@@ -124,7 +124,7 @@ class LanguageTile extends StatelessWidget {
                     lang.nativeName,
                     // Each name is drawn in a font that has its script.
                     style: TextStyle(
-                      fontFamily: fontFamilyFor(lang),
+                      fontFamily: AppFonts.familyFor(lang),
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                       color: Brand.brownDark,

@@ -148,8 +148,7 @@ class _PinScreenState extends State<PinScreen> {
                       style: TextButton.styleFrom(foregroundColor: Colors.white),
                       onPressed: () => showLanguageSheet(context),
                       icon: const Icon(Icons.translate_rounded, size: 18),
-                      label: Text(L10n.lang.value.nativeName,
-                          style: TextStyle(fontFamily: fontFamilyFor(L10n.lang.value))),
+                      label: Text(L10n.lang.value.nativeName),
                     ),
                   ),
                 ],
@@ -221,7 +220,7 @@ class _PinScreenState extends State<PinScreen> {
               side: const BorderSide(color: Brand.line),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             ),
-            child: Text(label, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w500)),
+            child: Text(label, style: AppFonts.numbers(fontSize: 26, fontWeight: FontWeight.w500)),
           ),
         ),
       );

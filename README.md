@@ -33,7 +33,7 @@ Debug build එකේ **සැකසුම් → ආදර්ශ දත්ත �
 - Flutter හි සම්මත `gen-l10n` ක්‍රමය (`l10n.yaml`). තිරවල පෙළ `lib/l10n/app_*.arb` ගොනු තුනේ; `flutter pub get` / `flutter run` විට `app_localizations*.dart` ස්වයංක්‍රීයව නැවත සෑදේ.
 - නව පෙළක් එකතු කරන විට ARB ගොනු **තුනටම** එකම key එක දමන්න (`app_en.arb` හි `@key` විස්තරය හා placeholders සමඟ). `test/l10n_test.dart` මඟින් key, placeholders හා අක්ෂර (සිංහල/දෙමළ) පරීක්ෂා වේ.
 - තේරීම් ලැයිස්තු නම් `picklists.dart` හි `PickOption(code, සිංහල, English, தமிழ்)` ලෙස. නිලධාරී එකතු කරන අයිතම එකම නමින් සියලු භාෂාවලින් පෙන්වයි.
-- දෙමළ සඳහා දුරකථනයේ දෙමළ අකුරු (Android: Noto Sans Tamil, iOS: Tamil Sangam MN) භාවිත වේ; Abhaya Libre හි දෙමළ අකුරු නැත.
+- අකුරු (යෙදුම තුළම ඇතුළත්, `assets/fonts`): සිංහල — **Noto Sans Sinhala**, දෙමළ — **Noto Sans Tamil**, ඉංග්‍රීසි හා සියලු ඉලක්කම් — **Inter**. ඉලක්කම් පෙන්වන තැන්වල (සංඛ්‍යා, ප්‍රතිශත, PIN, අංක ක්ෂේත්‍ර) `AppFonts.numbers(...)` භාවිත කරන්න (සමාන පළලැති ඉලක්කම්). විස්තර `lib/theme.dart` හි `AppFonts`.
 - iOS අවසර පණිවිඩ (GPS, කැමරාව…) `ios/Runner/{en,si,ta}.lproj/InfoPlist.strings` හි — ඒවා දුරකථනයේ / iOS Settings → SmartGrama → Language හි භාෂාව අනුව පෙන්වයි.
 
 ## ආරක්ෂාව

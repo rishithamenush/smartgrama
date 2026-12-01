@@ -252,6 +252,7 @@ class CountStepper extends StatelessWidget {
           controller: ctrl,
           autofocus: true,
           keyboardType: TextInputType.number,
+          style: AppFonts.numbers(fontSize: 18),
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
         actions: [
@@ -279,7 +280,7 @@ class CountStepper extends StatelessWidget {
               width: 56,
               child: Text('$value',
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge),
+                  style: AppFonts.numbers(fontSize: 22, fontWeight: FontWeight.w700)),
             ),
           ),
           IconButton.filledTonal(
@@ -312,6 +313,8 @@ class TF extends StatelessWidget {
           autofocus: autofocus,
           maxLines: maxLines,
           onChanged: onChanged,
+          // Numbers and phone numbers get Inter's equal-width figures.
+          style: number || decimal || phone ? AppFonts.numbers() : null,
           keyboardType: phone
               ? TextInputType.phone
               : number || decimal

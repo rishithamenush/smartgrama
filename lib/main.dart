@@ -39,7 +39,7 @@ class SmartGramaApp extends StatelessWidget {
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: MediaQuery(
               data: MediaQuery.of(context).copyWith(
-                  textScaler: TextScaler.linear(AppState.fontScale.value * fontBoostFor(lang))),
+                  textScaler: TextScaler.linear(AppState.fontScale.value)),
               child: child!,
             ),
           ),

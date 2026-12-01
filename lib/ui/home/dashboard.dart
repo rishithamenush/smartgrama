@@ -306,7 +306,7 @@ class _ProgressCard extends StatelessWidget {
                 ),
                 Center(
                   child: Text('${(overall * 100).round()}%',
-                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: Brand.brownDark)),
+                      style: AppFonts.numbers(fontSize: 22, fontWeight: FontWeight.w800, color: Brand.brownDark)),
                 ),
               ],
             ),
@@ -441,7 +441,7 @@ class _StatTile extends StatelessWidget {
                 const Spacer(),
                 FittedBox(
                   child: Text(value,
-                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Brand.brownDark)),
+                      style: AppFonts.numbers(fontSize: 26, fontWeight: FontWeight.w800, color: Brand.brownDark)),
                 ),
                 Text(label,
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Brand.muted, fontSize: 13)),
@@ -521,7 +521,7 @@ class _GroupRow extends StatelessWidget {
           SizedBox(
             width: 84,
             child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-              Text('${p.done}/${p.target}', style: const TextStyle(fontWeight: FontWeight.w600)),
+              Text('${p.done}/${p.target}', style: AppFonts.numbers(fontWeight: FontWeight.w600)),
               if (complete)
                 const Padding(
                   padding: EdgeInsets.only(left: 4),
