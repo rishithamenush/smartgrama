@@ -92,6 +92,12 @@ class AppFonts {
       };
 }
 
+/// All text is drawn at this fraction of its nominal size, on top of the
+/// user's Normal / Large / Extra large choice (1.0 / 1.15 / 1.3). Noto Sans
+/// and Inter are visually large faces, and 0.9 keeps "Normal" comfortable on
+/// a phone while "Large" stays close to Material's standard size.
+const kBaseTextScale = 0.9;
+
 ThemeData buildTheme(AppLang lang) {
   const fontFamily = AppFonts.family;
   // Sinhala and Tamil stack vowel signs above and below the letter, so their
@@ -185,7 +191,8 @@ ThemeData buildTheme(AppLang lang) {
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 50),
         shape: RoundedRectangleBorder(borderRadius: radius),
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        textStyle: const TextStyle(
+            fontFamily: fontFamily, fontFamilyFallback: AppFonts.fallback, fontSize: 16, fontWeight: FontWeight.w600),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -209,7 +216,7 @@ ThemeData buildTheme(AppLang lang) {
       selectedColor: Brand.goldLight,
       side: const BorderSide(color: Brand.line),
       checkmarkColor: Brand.brown,
-      labelStyle: const TextStyle(color: Brand.brownDark),
+      labelStyle: const TextStyle(fontFamily: fontFamily, fontFamilyFallback: AppFonts.fallback, color: Brand.brownDark),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
@@ -230,6 +237,8 @@ ThemeData buildTheme(AppLang lang) {
             color: s.contains(WidgetState.selected) ? Brand.brown : Brand.muted,
           )),
       labelTextStyle: WidgetStateProperty.resolveWith((s) => TextStyle(
+            fontFamily: fontFamily,
+            fontFamilyFallback: AppFonts.fallback,
             fontSize: 12,
             fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
             color: s.contains(WidgetState.selected) ? Brand.brown : Brand.muted,

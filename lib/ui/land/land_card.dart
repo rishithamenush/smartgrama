@@ -98,8 +98,13 @@ class LandCard extends StatelessWidget {
                       labelPadding: const EdgeInsets.symmetric(horizontal: 12),
                       indicatorWeight: 3,
                       indicatorSize: TabBarIndicatorSize.label,
-                      labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
-                      unselectedLabelStyle: const TextStyle(fontSize: 16),
+                      labelStyle: const TextStyle(
+                          fontFamily: AppFonts.family,
+                          fontFamilyFallback: AppFonts.fallback,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800),
+                      unselectedLabelStyle: const TextStyle(
+                          fontFamily: AppFonts.family, fontFamilyFallback: AppFonts.fallback, fontSize: 16),
                       tabs: [
                         Tab(text: t.summary),
                         Tab(text: t.buildings),

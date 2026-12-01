@@ -192,7 +192,8 @@ class _Body extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 10,
             crossAxisSpacing: 10,
-            childAspectRatio: 0.92,
+            // Taller tiles when the text is enlarged, so the labels still fit.
+            childAspectRatio: 0.92 / MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.8),
             children: [
               _StatTile(t.population, nf.format(st.population), Icons.groups_rounded, Brand.brown,
                   sub: t.dashMaleFemale(st.male, st.female), onTap: () => push(context, const StatsScreen())),
@@ -441,13 +442,15 @@ class _StatTile extends StatelessWidget {
                 const Spacer(),
                 FittedBox(
                   child: Text(value,
-                      style: AppFonts.numbers(fontSize: 26, fontWeight: FontWeight.w800, color: Brand.brownDark)),
+                      style: AppFonts.numbers(fontSize: 26, fontWeight: FontWeight.w800, color: Brand.brownDark, height: 1.2)),
                 ),
                 Text(label,
-                    maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Brand.muted, fontSize: 13)),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Brand.muted, fontSize: 13, height: 1.3)),
                 if (sub != null)
                   Text(sub!, maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: Brand.muted, fontSize: 10)),
+                      style: const TextStyle(color: Brand.muted, fontSize: 10, height: 1.3)),
               ],
             ),
           ),

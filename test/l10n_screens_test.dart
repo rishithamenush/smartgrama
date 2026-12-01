@@ -103,16 +103,20 @@ void main() {
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale * kBaseTextScale)),
               child: child!,
             ),
             home: e.value(),
           ));
-          // Let the database streams deliver (real async), then settle.
-          for (var i = 0; i < 6; i++) {
+          // Let the database streams deliver (real async) until no loading
+          // spinner is left, so the real content is laid out and checked.
+          final loading = find.byWidgetPredicate((w) => w is CircularProgressIndicator && w.value == null);
+          for (var i = 0; i < 40; i++) {
             await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
             await tester.pump(const Duration(milliseconds: 50));
+            if (i >= 5 && loading.evaluate().isEmpty) break;
           }
+          expect(loading, findsNothing, reason: 'screen never finished loading');
           expect(tester.takeException(), isNull);
         });
       }
